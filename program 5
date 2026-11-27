@@ -1,0 +1,101 @@
+#include <stdio.h>
+#include <string.h>
+
+#define SUCCESS 0
+#define INVALID_EVENT 1
+#define NULL_POINTER 2
+
+int validateAndUpdate(const char eventCode[],
+                      int *teamA,
+                      int *teamB,
+                      int *resultA,
+                      int *resultB,
+                      int *errorCode)
+{
+    int addA, addB;
+
+    if (teamA == NULL || teamB == NULL ||
+        resultA == NULL || resultB == NULL ||
+        errorCode == NULL)
+    {
+        return NULL_POINTER;
+    }
+
+    /* Validate event code */
+    if (strcmp(eventCode, "A_WIN") == 0)
+    {
+        addA = 3;
+        addB = 0;
+    }
+    else if (strcmp(eventCode, "DRAW") == 0)
+    {
+        addA = 1;
+        addB = 1;
+    }
+    else if (strcmp(eventCode, "B_WIN") == 0)
+    {
+        addA = 0;
+        addB = 3;
+    }
+    else
+    {
+        *errorCode = INVALID_EVENT;
+        *resultA = *teamA;
+        *resultB = *teamB;
+        return INVALID_EVENT;
+    }
+
+    /* Commit scores only after validation */
+    *teamA += addA;
+    *teamB += addB;
+
+    *resultA = *teamA;
+    *resultB = *teamB;
+
+    *errorCode = SUCCESS;
+    return SUCCESS;
+}
+
+int main()
+{
+    int teamA = 0, teamB = 0;
+    int resultA, resultB, errorCode;
+    char eventCode[20];
+
+    printf("Tournament Scoreboard\n");
+    printf("A_WIN - Team A wins\n");
+    printf("DRAW  - Match draw\n");
+    printf("B_WIN - Team B wins\n");
+
+    printf("\nEnter event code: ");
+    scanf("%19s", eventCode);
+
+    int status = validateAndUpdate(eventCode,
+                                   &teamA,
+                                   &teamB,
+                                   &resultA,
+                                   &resultB,
+                                   &errorCode);
+
+    if (status == SUCCESS)
+    {
+        printf("\nMatch validated successfully!\n");
+        printf("Team A Points: %d\n", resultA);
+        printf("Team B Points: %d\n", resultB);
+        printf("Error Code: %d\n", errorCode);
+    }
+    else if (status == INVALID_EVENT)
+    {
+        printf("\nInvalid event code!\n");
+        printf("Scores remain unchanged.\n");
+        printf("Team A Points: %d\n", resultA);
+        printf("Team B Points: %d\n", resultB);
+        printf("Error Code: %d\n", errorCode);
+    }
+    else
+    {
+        printf("\nPointer error detected!\n");
+    }
+
+    return 0;
+}
