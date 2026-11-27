@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <string.h>
+
+#define SIZE 32
+
+int main()
+{
+    char team1[SIZE];
+    char team2[SIZE];
+    char fixture[SIZE];
+
+    int result;
+
+    printf("Enter first team name: ");
+    if (fgets(team1, SIZE, stdin) == NULL)
+    {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("Enter second team name: ");
+    if (fgets(team2, SIZE, stdin) == NULL)
+    {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    /* Remove newline characters */
+    team1[strcspn(team1, "\n")] = '\0';
+    team2[strcspn(team2, "\n")] = '\0';
+
+    /* Compare complete strings */
+    result = strcmp(team1, team2);
+
+    if (result == 0)
+        printf("\nBoth team names are exactly equal.\n");
+    else
+        printf("\nTeam names are different.\n");
+
+    /* Build bounded fixture line */
+    result = snprintf(fixture, SIZE, "%s vs %s",
+                      team1, team2);
+
+    if (result >= SIZE)
+    {
+        printf("Fixture line is too long.\n");
+    }
+    else
+    {
+        printf("Fixture: %s\n", fixture);
+    }
+
+    return 0;
+}
