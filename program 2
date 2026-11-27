@@ -1,0 +1,85 @@
+#include <stdio.h>
+
+#define MAX_RECORDS 100
+
+int main()
+{
+    int id;
+    int win, draw, forfeit, penalty;
+    int count = 0, attempts = 0;
+    int total = 0, points;
+    
+    printf("Tournament Scoreboard\n");
+    printf("Enter record ID (-9999 to stop):\n");
+
+    while (attempts < MAX_RECORDS)
+    {
+        printf("\nEnter Record ID: ");
+
+        if (scanf("%d", &id) != 1)
+        {
+            printf("Invalid input. Stopping.\n");
+            break;
+        }
+
+        /* Check sentinel before reading other fields */
+        if (id == -9999)
+        {
+            printf("Sentinel detected. Input terminated.\n");
+            break;
+        }
+
+        attempts++;
+
+        printf("Enter Win (0/1): ");
+        if (scanf("%d", &win) != 1)
+            break;
+
+        printf("Enter Draw (0/1): ");
+        if (scanf("%d", &draw) != 1)
+            break;
+
+        printf("Enter Forfeit (0/1): ");
+        if (scanf("%d", &forfeit) != 1)
+            break;
+
+        printf("Enter Penalty (0/1): ");
+        if (scanf("%d", &penalty) != 1)
+            break;
+
+        /* Validate event codes */
+        if ((win != 0 && win != 1) ||
+            (draw != 0 && draw != 1) ||
+            (forfeit != 0 && forfeit != 1) ||
+            (penalty != 0 && penalty != 1))
+        {
+            printf("Invalid event code. Record rejected.\n");
+            continue;
+        }
+
+        /* Reject contradictory events */
+        if (win + draw + forfeit > 1)
+        {
+            printf("Contradictory event codes. Record rejected.\n");
+            continue;
+        }
+
+        /* Calculate points */
+        points = (win * 3) + (draw * 1)
+                 - (forfeit * 2) - (penalty * 1);
+
+        total = total + points;
+        count++;
+
+        printf("Record accepted. Points = %d\n", points);
+    }
+
+    printf("\n----- FINAL SCOREBOARD -----\n");
+    printf("Valid records = %d\n", count);
+    printf("Total points = %d\n", total);
+
+    if (attempts == MAX_RECORDS)
+        printf("Maximum input limit reached.\n");
+
+    return 0;
+}
