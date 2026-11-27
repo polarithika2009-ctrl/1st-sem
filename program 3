@@ -1,0 +1,142 @@
+#include <stdio.h>
+
+#define MAX 40
+#define ROWS 8
+#define COLS 8
+
+int main()
+{
+    char name[MAX][30], tempName[30];
+    int points[MAX], gd[MAX], pos[MAX];
+    int n, i, j, temp;
+    
+    int matrix[ROWS][COLS] = {0};
+    int valid[ROWS][COLS] = {0};
+    int rowCount[ROWS] = {0};
+    int totalValid = 0;
+
+    printf("Enter number of teams (max 40): ");
+    scanf("%d", &n);
+
+    if (n < 1 || n > MAX)
+    {
+        printf("Invalid number of teams.\n");
+        return 1;
+    }
+
+    /* Read team details */
+    for (i = 0; i < n; i++)
+    {
+        printf("\nEnter team name: ");
+        scanf("%29s", name[i]);
+
+        printf("Enter points: ");
+        scanf("%d", &points[i]);
+
+        printf("Enter goal difference: ");
+        scanf("%d", &gd[i]);
+
+        pos[i] = i;
+    }
+
+    /* Read 8 x 8 measurement grid */
+    printf("\nEnter 1 for valid cell and 0 for missing cell.\n");
+
+    for (i = 0; i < ROWS; i++)
+    {
+        printf("\nRow %d:\n", i + 1);
+
+        for (j = 0; j < COLS; j++)
+        {
+            printf("Cell [%d][%d] valid? ", i + 1, j + 1);
+            scanf("%d", &valid[i][j]);
+
+            if (valid[i][j] == 1)
+            {
+                printf("Enter value: ");
+                scanf("%d", &matrix[i][j]);
+
+                rowCount[i]++;
+                totalValid++;
+            }
+            else
+            {
+                valid[i][j] = 0;
+            }
+        }
+    }
+
+    /* Display valid cell count */
+    printf("\nValid cells in each row:\n");
+
+    for (i = 0; i < ROWS; i++)
+    {
+        printf("Row %d = %d\n", i + 1, rowCount[i]);
+    }
+
+    printf("Total valid cells = %d\n", totalValid);
+
+    /* Sort teams using points and goal difference */
+    for (i = 0; i < n - 1; i++)
+    {
+        for (j = 0; j < n - i - 1; j++)
+        {
+            if (points[j] < points[j + 1] ||
+               (points[j] == points[j + 1] &&
+                gd[j] < gd[j + 1]) ||
+               (points[j] == points[j + 1] &&
+                gd[j] == gd[j + 1] &&
+                pos[j] > pos[j + 1]))
+            {
+                temp = points[j];
+                points[j] = points[j + 1];
+                points[j + 1] = temp;
+
+                temp = gd[j];
+                gd[j] = gd[j + 1];
+                gd[j + 1] = temp;
+
+                temp = pos[j];
+                pos[j] = pos[j + 1];
+                pos[j + 1] = temp;
+
+                /* Swap team names */
+                int k = 0;
+                while (name[j][k] != '\0')
+                {
+                    tempName[k] = name[j][k];
+                    k++;
+                }
+                tempName[k] = '\0';
+
+                k = 0;
+                while (name[j + 1][k] != '\0')
+                {
+                    name[j][k] = name[j + 1][k];
+                    k++;
+                }
+                name[j][k] = '\0';
+
+                k = 0;
+                while (tempName[k] != '\0')
+                {
+                    name[j + 1][k] = tempName[k];
+                    k++;
+                }
+                name[j + 1][k] = '\0';
+            }
+        }
+    }
+
+    /* Display final ranking */
+    printf("\n----- TEAM RANKING -----\n");
+    printf("Team\tPoints\tGoal Difference\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%s\t%d\t%d\n",
+               name[i], points[i], gd[i]);
+    }
+
+    return 0;
+}
