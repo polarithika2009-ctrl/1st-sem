@@ -1,0 +1,76 @@
+                                                            CODE
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node* createList(int n) {
+    struct Node *head = NULL, *temp = NULL, *newNode;
+
+    for (int i = 0; i < n; i++) {
+        newNode = (struct Node*)malloc(sizeof(struct Node));
+
+        scanf("%d", &newNode->data);
+        newNode->next = NULL;
+
+        if (head == NULL)
+            head = temp = newNode;
+        else {
+            temp->next = newNode;
+            temp = newNode;
+        }
+    }
+    return head;
+}
+
+struct Node* merge(struct Node *a, struct Node *b) {
+    struct Node dummy, *temp = &dummy;
+    dummy.next = NULL;
+
+    while (a && b) {
+        if (a->data <= b->data) {
+            temp->next = a;
+            a = a->next;
+        } else {
+            temp->next = b;
+            b = b->next;
+        }
+        temp = temp->next;
+    }
+
+    temp->next = a ? a : b;
+    return dummy.next;
+}
+
+void display(struct Node *head) {
+    while (head) {
+        printf("%d -> ", head->data);
+        head = head->next;
+    }
+    printf("NULL");
+}
+
+int main() {
+    int n, m;
+    struct Node *a, *b, *result;
+
+    printf("Enter size of first list: ");
+    scanf("%d", &n);
+    printf("Enter sorted elements: ");
+    a = createList(n);
+
+    printf("Enter size of second list: ");
+    scanf("%d", &m);
+    printf("Enter sorted elements: ");
+    b = createList(m);
+
+    result = merge(a, b);
+
+    printf("Merged sorted list: ");
+    display(result);
+
+    return 0;
+}
